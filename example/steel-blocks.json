@@ -1,0 +1,23 @@
+{
+  "material": {
+    "name": "steel",
+    "uts": 800.0,
+    "fatigue_limit": 200.0,
+    "basquin": {
+      "sf_prime": 1000.0,
+      "b": -0.1
+    }
+  },
+  "blocks": [
+    {
+      "sigma_a": 350.0,
+      "sigma_m": 100.0,
+      "n": 3000
+    },
+    {
+      "sigma_a": 250.0,
+      "sigma_m": 0.0,
+      "n": 20000
+    }
+  ]
+}

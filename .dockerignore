@@ -1,0 +1,11 @@
+.git
+.gitignore
+.DS_Store
+node_modules
+vendor
+out
+dist
+build.log
+probe.log
+compile.log
+test.log
