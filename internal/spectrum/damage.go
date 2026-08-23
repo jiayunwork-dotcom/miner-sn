@@ -40,7 +40,7 @@ func ComputeDamage(c Case) (Result, error) {
 		Failed:   total >= 1,
 		Residual: 1 - total,
 	}
-	return res, nil
+	return bindComputed(res, nil)
 }
 
 // evaluateBlock turns one block into its partial result. Blocks whose
