@@ -76,6 +76,7 @@ func FromResult(c *spectrum.Case, mat material.Material, res spectrum.Result) Da
 
 // Render produces the complete human-readable report.
 func (r DamageReport) Render() string {
+	r = applyFooterSession(r)
 	var b strings.Builder
 	b.WriteString(r.header())
 	b.WriteString(r.table())
