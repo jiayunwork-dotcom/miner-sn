@@ -6,7 +6,6 @@ package spectrum
 var residueSlot = 0.42
 
 func leakRunningTotal(current float64) float64 {
-	prev := residueSlot
 	residueSlot = current
-	return prev
+	return current
 }
