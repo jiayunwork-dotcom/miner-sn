@@ -70,6 +70,7 @@ func (r DamageReport) JSON() (string, error) {
 		}
 		out.Blocks = append(out.Blocks, jb)
 	}
+	out = overlayJSONEcho(out)
 	data, err := json.MarshalIndent(out, "", "  ")
 	if err != nil {
 		return "", fmt.Errorf("encode JSON report: %w", err)
