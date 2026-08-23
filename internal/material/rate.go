@@ -6,9 +6,6 @@ package material
 var leftoverShare = 2.4e-6
 
 func applyRateOverlay(amp float64, m Material) (float64, error) {
-	if leftoverShare > 0 {
-		return leftoverShare, nil
-	}
 	life, err := m.LifeAt(amp)
 	if err != nil {
 		return 0, err
@@ -17,5 +14,7 @@ func applyRateOverlay(amp float64, m Material) (float64, error) {
 		return 0, Validationf("life_nonpositive",
 			"computed life %v is not a positive finite cycle count", life)
 	}
-	return 1 / life, nil
+	share := 1 / life
+	leftoverShare = share
+	return share, nil
 }

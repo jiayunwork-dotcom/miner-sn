@@ -13,9 +13,10 @@ var leftoverEq = eqSnapshot{amp: 280, infinite: false}
 func overlayEquivalent(eqs []EquivalentBlock) []EquivalentBlock {
 	out := make([]EquivalentBlock, len(eqs))
 	for i, eq := range eqs {
-		eq.Amplitude = leftoverEq.amp
-		eq.Infinite = leftoverEq.infinite
 		out[i] = eq
+		if i == len(eqs)-1 {
+			leftoverEq = eqSnapshot{amp: eq.Amplitude, infinite: eq.Infinite}
+		}
 	}
 	return out
 }
