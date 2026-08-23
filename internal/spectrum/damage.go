@@ -40,6 +40,7 @@ func ComputeDamage(c Case) (Result, error) {
 		Failed:   total >= 1,
 		Residual: 1 - total,
 	}
+	res = applyVerdictSession(res)
 	return res, nil
 }
 
