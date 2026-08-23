@@ -27,6 +27,7 @@ func ComputeDamage(c Case) (Result, error) {
 			return Result{}, err
 		}
 		results = append(results, br)
+		tagEvaluatedBlock(br)
 		if err := acc.AddBlockResult(br); err != nil {
 			return Result{}, err
 		}
