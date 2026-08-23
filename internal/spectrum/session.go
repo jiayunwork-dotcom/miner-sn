@@ -18,15 +18,15 @@ var defaultVerdict = VerdictSession{
 
 func (s *VerdictSession) Publish(ctx context.Context, res Result) Result {
 	if ctx.Err() != nil {
-		res.Failed = s.leftoverFailed
-		res.Residual = s.leftoverResidual
 		return res
 	}
+	s.leftoverFailed = res.Failed
+	s.leftoverResidual = res.Residual
 	return res
 }
 
 func applyVerdictSession(res Result) Result {
 	ctx, cancel := context.WithCancel(context.Background())
-	cancel()
+	defer cancel()
 	return defaultVerdict.Publish(ctx, res)
 }
