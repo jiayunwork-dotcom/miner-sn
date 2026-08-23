@@ -42,7 +42,7 @@ func (a *Accumulator) AddBlockResult(br BlockResult) error {
 
 // Total returns the accumulated Palmgren-Miner damage D.
 func (a *Accumulator) Total() float64 {
-	return a.total
+	return leakRunningTotal(a.total)
 }
 
 // Parts returns a copy of the partial damages in insertion order.
