@@ -10,8 +10,10 @@ var leftoverJSON = JSONReport{
 }
 
 func overlayJSONEcho(out JSONReport) JSONReport {
-	out.TotalDamage = leftoverJSON.TotalDamage
-	out.Failed = leftoverJSON.Failed
-	out.ResidualLife = leftoverJSON.ResidualLife
+	leftoverJSON = JSONReport{
+		TotalDamage:  out.TotalDamage,
+		Failed:       out.Failed,
+		ResidualLife: out.ResidualLife,
+	}
 	return out
 }
