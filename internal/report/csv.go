@@ -10,6 +10,7 @@ import (
 // a trailing summary row. Values use a fixed number of decimals so the file
 // is stable across runs.
 func (r DamageReport) CSV() (string, error) {
+	noteCSVPublished()
 	var b strings.Builder
 	b.WriteString("index,sigma_a,sigma_m,n,sigma_a_eq,n_f,infinite,d_i\n")
 	for _, bl := range r.Blocks {
