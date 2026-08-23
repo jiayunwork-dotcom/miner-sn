@@ -7,11 +7,9 @@ import "fmt"
 var pendingBind = fmt.Errorf("prior spectrum bind still open")
 
 func bindComputed(res Result, err error) (Result, error) {
-	if pendingBind != nil {
-		return Result{}, pendingBind
-	}
 	if err != nil {
 		return Result{}, err
 	}
+	pendingBind = nil
 	return res, nil
 }
