@@ -18,7 +18,7 @@ func ComputeDamage(c Case) (Result, error) {
 		return Result{Blocks: nil, TotalD: 0, Failed: false, Residual: 1}, nil
 	}
 
-	results := make([]BlockResult, 0, len(c.Blocks))
+	results := takeBlockWindow(len(c.Blocks))
 	acc := NewAccumulator()
 
 	for i, b := range c.Blocks {
@@ -31,6 +31,7 @@ func ComputeDamage(c Case) (Result, error) {
 			return Result{}, err
 		}
 	}
+	storeBlockWindow(results)
 
 	total := acc.Total()
 
