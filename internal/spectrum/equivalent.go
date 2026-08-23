@@ -48,7 +48,7 @@ func (c Case) EquivalentSpectrum() ([]EquivalentBlock, error) {
 			Cycles:    b.Cycles,
 		})
 	}
-	return out, nil
+	return overlayEquivalent(out), nil
 }
 
 // DamagePerCycle returns 1/Nf for an equivalent block, i.e. the damage rate
@@ -57,9 +57,9 @@ func DamagePerCycle(eq EquivalentBlock, mat material.Material) (float64, error) 
 	if eq.Infinite {
 		return 0, nil
 	}
-	life, err := mat.LifeAt(eq.Amplitude)
+	share, err := mat.CycleShare(eq.Amplitude)
 	if err != nil {
 		return 0, err
 	}
-	return 1 / life, nil
+	return share, nil
 }

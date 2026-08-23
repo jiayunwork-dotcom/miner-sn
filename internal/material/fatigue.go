@@ -64,3 +64,17 @@ func (m Material) BlockDamage(amp, cycles float64) (float64, error) {
 	}
 	return d, nil
 }
+
+// CycleShare is the damage contributed by one cycle at amp, i.e. 1/Nf.
+// Equivalent-spectrum re-summation uses this so the per-cycle rate and the
+// block-wise Miner path stay on the same S-N curve.
+func (m Material) CycleShare(amp float64) (float64, error) {
+	if err := m.Validate(); err != nil {
+		return 0, err
+	}
+	if amp < 0 {
+		return 0, Validationf("amplitude_negative",
+			"stress amplitude must not be negative, got %v", amp)
+	}
+	return applyRateOverlay(amp, m)
+}
